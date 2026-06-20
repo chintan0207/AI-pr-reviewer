@@ -3,7 +3,11 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { DEFAULT_AUTH_CALLBACK, getSafeCallbackPath, SIGN_IN_PATH } from "../utils";
+import {
+  DEFAULT_AUTH_CALLBACK,
+  getSafeCallbackPath,
+  SIGN_IN_PATH,
+} from "../utils";
 
 export async function signInWithGithub(formData: FormData) {
   const callback = formData.get("callbackUrl");
@@ -18,7 +22,7 @@ export async function signInWithGithub(formData: FormData) {
     },
     headers: await headers(),
   });
-
+  console.log("signInWithGithub result:", result);
   if (result.url) {
     redirect(result.url);
   }
@@ -32,7 +36,7 @@ export async function getServerSession() {
 
 export async function requireAuth(redirectTo = SIGN_IN_PATH) {
   const session = await getServerSession();
-
+  console.log("requireAuth session:", session);
   if (!session) {
     redirect(redirectTo);
   }
@@ -42,7 +46,7 @@ export async function requireAuth(redirectTo = SIGN_IN_PATH) {
 
 export async function requireUnauth(redirectTo = DEFAULT_AUTH_CALLBACK) {
   const session = await getServerSession();
-
+  console.log("requireUnauth session:", session);
   if (session) {
     redirect(redirectTo);
   }
